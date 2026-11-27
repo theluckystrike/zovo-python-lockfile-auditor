@@ -1,0 +1,292 @@
+{
+  "name": "zovo-python-lockfile-auditor",
+  "displayName": "Python Lock & Env Auditor",
+  "description": "Inspect uv.lock, poetry.lock, Pipfile.lock, requirements.txt, pyproject.toml and environment.yml offline in VS Code: dependency tree, hash pins and supply-chain checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-python-lockfile-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-python-lockfile-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-python-lockfile-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "python",
+    "uv",
+    "poetry",
+    "pipfile",
+    "requirements",
+    "pyproject",
+    "conda",
+    "lockfile",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-pylock.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-pylock.viewer",
+        "displayName": "Python Lock & Env Auditor",
+        "selector": [
+          { "filenamePattern": "uv.lock" },
+          { "filenamePattern": "poetry.lock" },
+          { "filenamePattern": "Pipfile.lock" },
+          { "filenamePattern": "requirements.txt" },
+          { "filenamePattern": "requirements-*.txt" },
+          { "filenamePattern": "requirements_*.txt" },
+          { "filenamePattern": "pyproject.toml" },
+          { "filenamePattern": "environment.yml" },
+          { "filenamePattern": "environment.yaml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPylock.openWith",
+        "title": "Open in Python Lock & Env Auditor",
+        "category": "Python Lock & Env Auditor",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoPylock.openSample",
+        "title": "Open the Sample Python Lockfile",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.openWalkthrough",
+        "title": "Get Started",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.auditPylock",
+        "title": "Audit Python lockfile security (Pro, 1 free try)",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.diffPylock",
+        "title": "Compare two Python lockfiles (Pro, 1 free try)",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.exportPylockInventory",
+        "title": "Export Python dependency inventory (Pro, 1 free try)",
+        "category": "Python Lock & Env Auditor"
+      },
+      {
+        "command": "zovoPylock.zovoPro.auditPylock",
+        "title": "Zovo Pro: Audit Python lockfile security"
+      },
+      {
+        "command": "zovoPylock.zovoPro.diffPylock",
+        "title": "Zovo Pro: Compare two Python lockfiles"
+      },
+      {
+        "command": "zovoPylock.zovoPro.exportPylockInventory",
+        "title": "Zovo Pro: Export Python dependency inventory"
+      },
+      {
+        "command": "zovoPylock.zovoTitle.auditPylock",
+        "title": "Zovo Pro: Audit Python lockfile security"
+      },
+      {
+        "command": "zovoPylock.zovoTitle.diffPylock",
+        "title": "Zovo Pro: Compare two Python lockfiles"
+      },
+      {
+        "command": "zovoPylock.zovoTitle.exportPylockInventory",
+        "title": "Zovo Pro: Export Python dependency inventory"
+      },
+      {
+        "command": "zovoPylock.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPylock.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPylock.zovoTitle.auditPylock",
+          "when": "activeCustomEditorId == 'zovo-pylock.viewer' && config.zovoPylock.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPylock.zovoTitle.diffPylock",
+          "when": "activeCustomEditorId == 'zovo-pylock.viewer' && config.zovoPylock.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPylock.zovoTitle.exportPylockInventory",
+          "when": "activeCustomEditorId == 'zovo-pylock.viewer' && config.zovoPylock.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPylock.openWith",
+          "when": "resourceFilename =~ /^(uv\\.lock|poetry\\.lock|Pipfile\\.lock|requirements([._-][^/]+)?\\.txt|pyproject\\.toml|environment\\.ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPylock.zovoPro.auditPylock",
+          "when": "resourceFilename =~ /^(uv\\.lock|poetry\\.lock|Pipfile\\.lock|requirements([._-][^/]+)?\\.txt|pyproject\\.toml|environment\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoPylock.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPylock.zovoPro.diffPylock",
+          "when": "resourceFilename =~ /^(uv\\.lock|poetry\\.lock|Pipfile\\.lock|requirements([._-][^/]+)?\\.txt|pyproject\\.toml|environment\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoPylock.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPylock.zovoPro.exportPylockInventory",
+          "when": "resourceFilename =~ /^(uv\\.lock|poetry\\.lock|Pipfile\\.lock|requirements([._-][^/]+)?\\.txt|pyproject\\.toml|environment\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoPylock.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPylock.auditPylock", "when": "config.zovoPylock.showProTools" },
+        { "command": "zovoPylock.diffPylock", "when": "config.zovoPylock.showProTools" },
+        { "command": "zovoPylock.exportPylockInventory", "when": "config.zovoPylock.showProTools" },
+        { "command": "zovoPylock.zovoPro.auditPylock", "when": "false" },
+        { "command": "zovoPylock.zovoPro.diffPylock", "when": "false" },
+        { "command": "zovoPylock.zovoPro.exportPylockInventory", "when": "false" },
+        { "command": "zovoPylock.zovoTitle.auditPylock", "when": "false" },
+        { "command": "zovoPylock.zovoTitle.diffPylock", "when": "false" },
+        { "command": "zovoPylock.zovoTitle.exportPylockInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Python Lock & Env Auditor",
+      "properties": {
+        "zovoPylock.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Python lockfiles and environment files up to this size open in Python Lock & Env Auditor."
+        },
+        "zovoPylock.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed packages, indexes and findings shown on one page."
+        },
+        "zovoPylock.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Python lockfile audit, lockfile diff and dependency inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPylock.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Python lockfiles open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPylock.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.pylock.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPylock.start",
+        "title": "Get started with Python Lock & Env Auditor",
+        "description": "Inspect uv.lock, poetry.lock, Pipfile.lock, requirements.txt, pyproject.toml and environment.yml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Python lockfile or environment file",
+            "description": "Click uv.lock, poetry.lock, Pipfile.lock, requirements.txt, pyproject.toml or environment.yml in the Explorer, or run Open in Python Lock & Env Auditor.\n[Open the sample lockfile](command:zovoPylock.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A uv.lock file open in the auditor showing package versions, sha256 hash coverage, index URLs and supply-chain findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPylock.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

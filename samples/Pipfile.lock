@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "hash": { "sha256": "abc123" },
+    "pipfile-spec": 6,
+    "requires": { "python_version": "3.11" },
+    "sources": [
+      { "name": "pypi", "url": "https://pypi.org/simple", "verify_ssl": true }
+    ]
+  },
+  "default": {
+    "httpx": {
+      "hashes": ["sha256:1111111111111111111111111111111111111111111111111111111111111111"],
+      "index": "pypi",
+      "version": "==0.27.2"
+    }
+  },
+  "develop": {
+    "pytest": {
+      "hashes": ["sha256:2222222222222222222222222222222222222222222222222222222222222222"],
+      "index": "pypi",
+      "version": "==8.3.3"
+    }
+  }
+}

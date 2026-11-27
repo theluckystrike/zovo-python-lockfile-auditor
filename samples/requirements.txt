@@ -1,0 +1,7 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://user:secretpass@private.example.com/simple
+--trusted-host private.example.com
+requests==2.32.3 --hash=sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6
+urllib3>=2.0.0
+-e ./local_helper
+git+https://github.com/example/pytool.git@main
